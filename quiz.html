@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>QuizMaster - Quiz</title>
+<style>
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #6bb6ff, #e2eeff, #d7f3ff);
+    background-size: 200% 200%;
+    animation: bgMove 12s infinite alternate;
+}
+
+@keyframes bgMove {
+    0% { background-position: left top; }
+    100% { background-position: right bottom; }
+}
+
+nav {
+    background: rgba(42, 122, 226, 0.9);
+    padding: 15px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    margin: 0 20px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+nav a:hover { opacity: 0.7; }
+
+.container { 
+    width: 60%; 
+    margin: 50px auto; 
+}
+
+#quizArea {
+    background: rgba(255, 255, 255, 0.55);
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(8px);
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+    text-align: center;
+    color: #0f3d70;
+    margin-bottom: 25px;
+    text-shadow: 1px 1px 2px rgba(255,255,255,0.6);
+}
+
+.label {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    margin-bottom: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+    0% { transform: scale(0.7); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.math { background: #0066ff; }
+.science { background: #1faa59; }
+.english { background: #7b2cbf; }
+.general { background: #ff7f50; }
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    background: #2a7ae2;
+    color: white;
+    font-size: 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+button:hover {
+    background: #1b5fb8;
+    transform: scale(1.03);
+    box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+}
+
+input[type=text] {
+    padding: 10px;
+    width: 60%;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+/* Footer Styles */
+footer {
+    margin-top: auto;
+    padding: 20px 40px;
+    text-align: center;
+    background: rgba(0,0,0,0.25);
+    backdrop-filter: blur(10px);
+    color: #0f3d70;
+    font-size: 14px;
+}
+
+footer a {
+    color: #1b3d70;
+    text-decoration: none;
+    margin: 0 10px;
+    transition: 0.3s;
+}
+
+footer a:hover {
+    color: #ffffff;
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="history.html">Attempt History</a>
+    <a href="subject_leaderboard.html">Leader Board</a>
+    <a href="about.html">About</a>
+</nav>
+
+<div class="container" id="nameContainer">
+    <h2>Welcome to QuizMaster</h2>
+    <p style="text-align:center;">Please enter your name to start the quiz:</p>
+    <div style="text-align:center;">
+        <input type="text" id="userName" placeholder="Your Name">
+        <button onclick="startQuiz()">Start Quiz</button>
+    </div>
+</div>
+
+<div class="container" id="quizContainer" style="display:none;">
+    <h2>QuizMaster: Answer the Questions</h2>
+    <div id="quizArea"></div>
+</div>
+
+<footer>
+    &copy; 2025 QuizMaster. All Rights Reserved;
+    <a href="privacy.html">Privacy Policy</a> |
+    <a href="contact.html">Contact Us</a>
+</footer>
+
+<script>
+let quizData = [
+    { q: "1. What is 8 + 5?", subject: "Math", options: ["11", "13", "14"], correct: 1 },
+    { q: "2. What is 12 × 2?", subject: "Math", options: ["20", "22", "24"], correct: 2 },
+    { q: "3. Solve: 15 − 7 =", subject: "Math", options: ["7", "8", "9"], correct: 1 },
+    { q: "4. What is 9 × 3?", subject: "Math", options: ["27", "29", "21"], correct: 0 },
+    { q: "5. What is 20 ÷ 4?", subject: "Math", options: ["4", "5", "6"], correct: 1 },
+    { q: "6. Which is a mammal?", subject: "Science", options: ["Shark", "Eagle", "Dolphin"], correct: 2 },
+    { q: "7. What do plants produce during photosynthesis?", subject: "Science", options: ["Oxygen", "Nitrogen", "Carbon"], correct: 0 },
+    { q: "8. Which planet is known as the Red Planet?", subject: "Science", options: ["Jupiter", "Mars", "Venus"], correct: 1 },
+    { q: "9. What is H₂O?", subject: "Science", options: ["Oxygen", "Hydrogen", "Water"], correct: 2 },
+    { q: "10. What gas do humans need to survive?", subject: "Science", options: ["Carbon dioxide", "Oxygen", "Helium"], correct: 1 },
+    { q: "11. Choose the correctly spelled word:", subject: "English", options: ["Definately", "Definitely", "Definetely"], correct: 1 },
+    { q: "12. Which is a noun?", subject: "English", options: ["Run", "Happy", "Table"], correct: 2 },
+    { q: "13. Choose the correct sentence:", subject: "English", options: ["He go to school.", "He goes to school.", "He going to school."], correct: 1 },
+    { q: "14. Synonym of 'quick':", subject: "English", options: ["Slow", "Fast", "Lazy"], correct: 1 },
+    { q: "15. Which word is an adjective?", subject: "English", options: ["Blue", "Run", "Laugh"], correct: 0 },
+    { q: "16. What is the capital of Japan?", subject: "General Knowledge", options: ["Tokyo", "Beijing", "Seoul"], correct: 0 },
+    { q: "17. Who wrote 'The Odyssey'?", subject: "General Knowledge", options: ["Homer", "Virgil", "Shakespeare"], correct: 0 },
+    { q: "18. Which planet is known as the 'Blue Planet'?", subject: "General Knowledge", options: ["Earth", "Neptune", "Saturn"], correct: 0 },
+    { q: "19. Which country is famous for the Eiffel Tower?", subject: "General Knowledge", options: ["France", "Italy", "Spain"], correct: 0 },
+    { q: "20. Who discovered gravity?", subject: "General Knowledge", options: ["Isaac Newton", "Albert Einstein", "Galileo Galilei"], correct: 0 }
+];
+
+let index = 0;
+let score = 0;
+let subjectScores = { Math: 0, Science: 0, English: 0, "General Knowledge": 0 };
+let userName = "";
+let timer;
+
+function startQuiz() {
+    let input = document.getElementById("userName").value.trim();
+    if(input === "") { alert("Please enter your name!"); return; }
+    userName = input;
+    document.getElementById("nameContainer").style.display = "none";
+    document.getElementById("quizContainer").style.display = "block";
+    loadQuestion();
+}
+
+function loadQuestion() {
+    clearInterval(timer);
+
+    if(index >= quizData.length) {
+        showCompletionMessage();
+        return;
+    }
+
+    let q = quizData[index];
+    let subjectClass = q.subject === "Math" ? "math" :
+                       q.subject === "Science" ? "science" :
+                       q.subject === "English" ? "english" : "general";
+
+    let html = `<span class="label ${subjectClass}">${q.subject}</span>
+                <h3>${q.q}</h3>`;
+
+    q.options.forEach((opt, i) => {
+        html += `<button onclick="answer(${i})">${opt}</button>`;
+    });
+
+    html += `<p id="timerText" style="text-align:center; margin-top:20px; font-weight:bold; font-size:32px; color:#1b3d70; text-shadow: 1px 1px 3px rgba(0,0,0,0.2);">Time left: 5s</p>`;
+
+    document.getElementById("quizArea").innerHTML = html;
+
+    let timeLeft = 5;
+    timer = setInterval(() => {
+        timeLeft--;
+        document.getElementById("timerText").innerText = `Time left: ${timeLeft}s`;
+        if(timeLeft <= 0) {
+            clearInterval(timer);
+            answer(-1);
+        }
+    }, 1000);
+}
+
+function answer(choice) {
+    clearInterval(timer);
+    let q = quizData[index];
+    if (choice === q.correct) {
+        score++;
+        subjectScores[q.subject]++;
+    }
+    index++;
+    loadQuestion();
+}
+
+function showCompletionMessage() {
+    let attempt = {
+        name: userName,
+        date: new Date().toLocaleString(),
+        score,
+        subjects: subjectScores
+    };
+
+    let history = JSON.parse(localStorage.getItem("attemptHistory")) || [];
+    history.push(attempt);
+    localStorage.setItem("attemptHistory", JSON.stringify(history));
+    localStorage.setItem("latestReport", JSON.stringify(attempt));
+
+    document.getElementById("quizArea").innerHTML = `
+        <h3 style="text-align:center; color:#0f3d70; font-size:28px;">🎉 Quiz Completed! 🎉</h3>
+        <p style="text-align:center; font-size:18px;">${userName}, your score: ${score}/${quizData.length}</p>
+        <div style="text-align:center; margin-top:20px;">
+            <button onclick="restartQuiz()">Restart Quiz</button>
+        </div>
+    `;
+}
+
+function restartQuiz() {
+    index = 0;
+    score = 0;
+    subjectScores = { Math: 0, Science: 0, English: 0, "General Knowledge": 0 };
+    document.getElementById("quizContainer").style.display = "none";
+    document.getElementById("nameContainer").style.display = "block";
+}
+</script>
+
+</body>
+</html>

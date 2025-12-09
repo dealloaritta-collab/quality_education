@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>QuizMaster - About</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #eef2f7;
+        margin: 0;
+        padding: 0;
+        color: #333;
+        line-height: 1.6;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+    nav {
+        background: #4a90e2;
+        padding: 15px;
+        display: flex;
+        justify-content: center;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    nav a {
+        color: white;
+        margin: 0 15px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+    nav a:hover {
+        text-decoration: underline;
+    }
+    /* Header / Banner with Image */
+    .header {
+        position: relative;
+        width: 100%;
+        height: 300px;
+        overflow: hidden;
+        border-bottom: 4px solid #fff;
+    }
+    .header img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+    .header h1 {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: white;
+        font-size: 36px;
+        text-align: center;
+        text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+    }
+    .container {
+        width: 90%;
+        max-width: 900px;
+        margin: 40px auto;
+        background: #fff;
+        padding: 25px 30px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        flex: 1;
+    }
+    h1, h2, h3 {
+        color: #0f3d70;
+    }
+    ul {
+        margin: 10px 0 20px 20px;
+    }
+    li {
+        margin-bottom: 8px;
+    }
+    p {
+        margin-bottom: 15px;
+    }
+
+    /* Footer styling */
+    footer {
+        padding: 20px 40px;
+        text-align: center;
+        background: rgba(0,0,0,0.25);
+        backdrop-filter: blur(10px);
+        color: #d0e8ff;
+        font-size: 14px;
+        margin-top: auto;
+    }
+
+    footer a {
+        color: #a0d2ff;
+        text-decoration: none;
+        margin: 0 10px;
+        transition: 0.3s;
+    }
+    footer a:hover {
+        color: #ffffff;
+    }
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="history.html">Attempt History</a>
+    <a href="subject_leaderboard.html">Leader Board</a>
+    <a href="about.html">About</a>
+</nav>
+
+<!-- Header / Banner Area -->
+<div class="header">
+    <img src="C:\Users\jenjen\Documents\Quality Education\Images\Unconfirmed 508903.crdownload" alt="QuizMaster Banner">
+    <h1>QuizMaster: Subject Diagnostics</h1>
+</div>
+
+<div class="container">
+    <p>QuizMaster is an interactive, multi-subject quiz platform designed to test and enhance your knowledge in Math, Science, English, and General Knowledge. Beyond just scoring correct answers, QuizMaster provides detailed insights and diagnostic reports, helping learners identify their strengths and areas for improvement.</p>
+
+    <h2>Key Features:</h2>
+    <h3>1. Multi-Question Quizzes with Branching Logic</h3>
+    <ul>
+        <li>Questions can branch dynamically based on user responses, creating a personalized quiz experience.</li>
+        <li>Branching allows for adaptive difficulty and tailored learning paths.</li>
+    </ul>
+
+    <h3>2. Subject-Wise Scoring and Diagnostics</h3>
+    <ul>
+        <li>Scores are categorized by subject area, giving a clear picture of performance in each category.</li>
+        <li>Detailed reports show not only total scores but also subject-specific strengths and weaknesses.</li>
+    </ul>
+
+    <h3>3. Timed Questions</h3>
+    <ul>
+        <li>Each question comes with a countdown timer to encourage quick thinking and simulate real exam conditions.</li>
+    </ul>
+
+    <h3>4. Persistent User Data with <code>localStorage</code></h3>
+    <ul>
+        <li>Stores the user’s highest historical score for motivation.</li>
+        <li>Tracks attempt history, allowing users to review past performance and improvement over time.</li>
+    </ul>
+
+    <h3>5. Interactive Charts and Visual Feedback</h3>
+    <ul>
+        <li>Visualizes subject-wise performance with bar charts.</li>
+        <li>Helps learners see trends and track progress across multiple attempts.</li>
+    </ul>
+
+    <h3>6. User-Friendly Interface</h3>
+    <ul>
+        <li>Responsive, modern design with clear navigation and engaging animations.</li>
+        <li>Smooth transitions and interactive buttons make the experience intuitive.</li>
+    </ul>
+
+    <h2>Educational Benefits:</h2>
+    <ul>
+        <li>Identify knowledge gaps across subjects.</li>
+        <li>Encourage consistent practice and learning through visual performance tracking.</li>
+        <li>Motivate learners with scores, badges, or leaderboards.</li>
+    </ul>
+
+    <h2>Technical Details:</h2>
+    <ul>
+        <li>Built entirely with HTML, CSS, and JavaScript.</li>
+        <li>Uses <code>localStorage</code> to save quiz attempts and scores locally.</li>
+        <li>Chart.js integration for interactive, real-time visualizations.</li>
+        <li>Designed to be lightweight and run entirely in the browser without backend dependencies.</li>
+    </ul>
+
+    <h2>Conclusion:</h2>
+    <p>QuizMaster is more than a quiz — it is a <strong>diagnostic learning tool</strong>. It empowers learners to understand their performance by subject, adapt their study strategy, and track improvement over time. Perfect for students, educators, or anyone eager to test their knowledge in an engaging, insightful way.</p>
+</div>
+
+<footer>
+    &copy; 2025 QuizMaster. All Rights Reserved. 
+    <a href="privacy.html">Privacy Policy</a> | 
+    <a href="contact.html">Contact Us</a>
+</footer>
+
+</body>
+</html>

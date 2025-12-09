@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>QuizMaster - Overall Results</title>
+<style>
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #eef2f7;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Centered navigation bar */
+nav {
+    background: #4a90e2;
+    padding: 15px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+nav a:hover {
+    text-decoration: underline;
+}
+
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: 40px auto;
+    text-align: center;
+    flex: 1;
+}
+
+h2 {
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.stats {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    margin-bottom: 25px;
+    text-align: left;
+}
+.stats p {
+    margin: 8px 0;
+    font-size: 16px;
+}
+
+canvas {
+    margin-bottom: 25px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    background: #fff;
+}
+th, td {
+    padding: 12px 15px;
+    text-align: center;
+}
+th {
+    background: #4a90e2;
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+tr:nth-child(even) {
+    background: #f7f9fc;
+}
+tr:hover {
+    background: #d0e4ff;
+    transition: 0.3s;
+}
+
+/* Footer styling */
+footer {
+    padding: 20px 40px;
+    text-align: center;
+    background: rgba(0,0,0,0.25);
+    backdrop-filter: blur(10px);
+    color: #d0e8ff;
+    font-size: 14px;
+    margin-top: auto;
+}
+footer a {
+    color: #a0d2ff;
+    text-decoration: none;
+    margin: 0 10px;
+    transition: 0.3s;
+}
+footer a:hover {
+    color: #ffffff;
+}
+</style>
+</head>
+<body>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="history.html">Attempt History</a>
+    <a href="subject_leaderboard.html">Leader Board</a>
+    <a href="about.html">About</a>
+</nav>
+
+<div class="container">
+    <h2>Overall Quiz Results</h2>
+
+    <!-- Overall statistics container -->
+    <div class="stats" id="overallStats"></div>
+
+    <canvas id="subjectChart" height="200"></canvas>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Total Score</th>
+                <th>Math</th>
+                <th>Science</th>
+                <th>English</th>
+                <th>General Knowledge</th>
+            </tr>
+        </thead>
+        <tbody id="resultsTable"></tbody>
+    </table>
+</div>
+
+<footer>
+    &copy; 2025 QuizMaster. All Rights Reserved. 
+    <a href="privacy.html">Privacy Policy</a> | 
+    <a href="contact.html">Contact Us</a>
+</footer>
+
+<script>
+let history = JSON.parse(localStorage.getItem("attemptHistory")) || [];
+let chart;
+
+function computeStats() {
+    const statsDiv = document.getElementById("overallStats");
+    if(history.length === 0){
+        statsDiv.innerHTML = "No quiz attempts yet.";
+        return;
+    }
+
+    let totalAttempts = history.length;
+    let totalScoreSum = 0;
+    let totalMath = 0, totalScience = 0, totalEnglish = 0, totalGeneral = 0;
+
+    history.forEach(a => {
+        totalScoreSum += a.score;
+        totalMath += a.subjects.Math;
+        totalScience += a.subjects.Science;
+        totalEnglish += a.subjects.English;
+        totalGeneral += a.subjects["General Knowledge"];
+    });
+
+    let avgTotal = (totalScoreSum / totalAttempts).toFixed(2);
+    let avgMath = (totalMath / totalAttempts).toFixed(2);
+    let avgScience = (totalScience / totalAttempts).toFixed(2);
+    let avgEnglish = (totalEnglish / totalAttempts).toFixed(2);
+    let avgGeneral = (totalGeneral / totalAttempts).toFixed(2);
+
+    statsDiv.innerHTML = `
+        <h3>Overall Statistics</h3>
+        <p><strong>Total Attempts:</strong> ${totalAttempts}</p>
+        <p><strong>Average Total Score:</strong> ${avgTotal}</p>
+        <p><strong>Average Math Score:</strong> ${avgMath}</p>
+        <p><strong>Average Science Score:</strong> ${avgScience}</p>
+        <p><strong>Average English Score:</strong> ${avgEnglish}</p>
+        <p><strong>Average General Knowledge Score:</strong> ${avgGeneral}</p>
+    `;
+}
+
+function renderResults() {
+    const tbody = document.getElementById("resultsTable");
+    if(history.length === 0){
+        tbody.innerHTML = `<tr><td colspan="6">No quiz attempts yet.</td></tr>`;
+        return;
+    }
+
+    let html = "";
+    history.forEach(a => {
+        html += `
+        <tr>
+            <td>${new Date(a.date).toLocaleString()}</td>
+            <td>${a.score}</td>
+            <td>${a.subjects.Math}</td>
+            <td>${a.subjects.Science}</td>
+            <td>${a.subjects.English}</td>
+            <td>${a.subjects["General Knowledge"]}</td>
+        </tr>`;
+    });
+
+    tbody.innerHTML = html;
+}
+
+function renderChart() {
+    const ctx = document.getElementById("subjectChart").getContext("2d");
+    if(chart) chart.destroy();
+
+    if(history.length === 0){
+        ctx.font = "16px Arial";
+        ctx.fillText("No quiz attempts yet.", 50, 50);
+        return;
+    }
+
+    // Compute overall total per subject
+    let totalMath = 0, totalScience = 0, totalEnglish = 0, totalGeneral = 0;
+    history.forEach(a => {
+        totalMath += a.subjects.Math;
+        totalScience += a.subjects.Science;
+        totalEnglish += a.subjects.English;
+        totalGeneral += a.subjects["General Knowledge"];
+    });
+
+    chart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Math', 'Science', 'English', 'General Knowledge'],
+            datasets: [{
+                label: 'Total Scores by Subject',
+                data: [totalMath, totalScience, totalEnglish, totalGeneral],
+                backgroundColor: ['#4a90e2','#50c878','#f5a623','#ff7f50']
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: { 
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+}
+
+// Initialize page
+computeStats();
+renderResults();
+renderChart();
+</script>
+
+</body>
+</html>

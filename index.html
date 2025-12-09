@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>QuizMaster - Home</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+    html, body {
+        height: 100%;
+        margin: 0;
+        font-family: 'Poppins', Arial, sans-serif;
+        background: linear-gradient(-45deg, #1e3c72, #2a5298, #4a90e2, #6aa8ff);
+        background-size: 400% 400%;
+        animation: gradientMove 15s ease infinite;
+        display: flex;
+        flex-direction: column;
+        color: #e0f0ff;
+    }
+
+    @keyframes gradientMove {
+        0% {background-position: 0% 50%;}
+        50% {background-position: 100% 50%;}
+        100% {background-position: 0% 50%;}
+    }
+
+    nav {
+        backdrop-filter: blur(12px);
+        background: rgba(255, 255, 255, 0.1);
+        padding: 15px 40px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    nav a {
+        color: #e0f0ff;
+        text-decoration: none;
+        margin: 0 20px;
+        font-size: 17px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    nav a:hover {
+        color: #a0d2ff;
+        transform: scale(1.05);
+    }
+
+    .container {
+        margin: auto;
+        width: 75%;
+        background: rgba(255, 255, 255, 0.15);
+        padding: 50px 40px;
+        border-radius: 25px;
+        backdrop-filter: blur(15px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+        text-align: center;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .container:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+        font-size: 48px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: #a0d2ff;
+        text-shadow: 2px 2px 12px rgba(0,0,0,0.5);
+    }
+
+    p {
+        font-size: 18px;
+        line-height: 1.6;
+        color: #d0e8ff;
+        margin-bottom: 25px;
+    }
+
+    ul {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        list-style: none;
+        padding: 0;
+        margin: 0 0 25px 0;
+    }
+
+    ul li {
+        background: rgba(255, 255, 255, 0.15);
+        color: #e0f0ff;
+        margin: 10px;
+        padding: 12px 20px;
+        border-radius: 20px;
+        font-weight: 600;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        transition: transform 0.3s, box-shadow 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    ul li:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+    }
+
+    ul li::before {
+        content: '📘';
+        color: #4da6ff;
+        font-size: 20px;
+    }
+    ul li:nth-child(2)::before { content: '🧪'; color: #66b3ff; }
+    ul li:nth-child(3)::before { content: '📝'; color: #3399ff; }
+    ul li:nth-child(4)::before { content: '🌍'; color: #1e90ff; }
+
+    .start-btn {
+        padding: 15px 35px;
+        background: linear-gradient(135deg, #3399ff, #1e90ff);
+        color: #fff;
+        border: none;
+        border-radius: 50px;
+        font-size: 20px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.3s, box-shadow 0.3s;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    }
+
+    .start-btn:hover {
+        transform: translateY(-4px) scale(1.05);
+        box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+    }
+
+    footer {
+        padding: 20px 40px;
+        text-align: center;
+        background: rgba(0,0,0,0.25);
+        backdrop-filter: blur(10px);
+        color: #d0e8ff;
+        font-size: 14px;
+        margin-top: auto;
+    }
+
+    footer a {
+        color: #a0d2ff;
+        text-decoration: none;
+        margin: 0 10px;
+        transition: 0.3s;
+    }
+
+    footer a:hover {
+        color: #ffffff;
+    }
+
+    @media (max-width: 768px) {
+        .container { width: 90%; padding: 30px 20px; }
+        h1 { font-size: 36px; }
+        ul li { padding: 10px 15px; font-size: 16px; }
+        .start-btn { font-size: 18px; padding: 12px 25px; }
+        footer { font-size: 13px; padding: 15px 20px; }
+    }
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="history.html">Attempt History</a>
+    <a href="subject_leaderboard.html">Leader Board</a>
+    <a href="about.html">About</a>
+</nav>
+
+<div class="container">
+    <h1>QuizMaster: Subject Diagnostics</h1>
+    <p>Analyze your knowledge across different subjects using interactive questions and intelligent scoring.</p>
+
+    <ul>
+        <li>Math</li>
+        <li>Science</li>
+        <li>English</li>
+        <li>General Knowledge</li>
+    </ul>
+
+    <a href="quiz.html">
+        <button class="start-btn">Start Quiz</button>
+    </a>
+</div>
+
+<footer>
+    &copy; 2025 QuizMaster. All Rights Reserved;
+    <a href="privacy.html">Privacy Policy</a> |
+    <a href="contact.html">Contact Us</a>
+</footer>
+
+</body>
+</html>

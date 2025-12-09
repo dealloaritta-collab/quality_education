@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>QuizMaster - Results</title>
+<style>
+    body { font-family: Arial; background: #f4f6fa; margin: 0; }
+    
+    nav { 
+        background: #2a7ae2; 
+        padding: 15px; 
+        display: flex; 
+        justify-content: center; /* Center the nav links */
+        align-items: center;
+    }
+    nav a { 
+        color:white; 
+        margin: 0 20px; /* spacing between links */
+        text-decoration:none; 
+        font-weight:bold; 
+    }
+    nav a:hover { opacity: 0.8; }
+
+    .container { width: 80%; margin:auto; margin-top:40px; text-align: center; }
+
+    button {
+        padding: 10px 25px;
+        border: none;
+        border-radius: 6px;
+        background: #2a7ae2;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: 0.3s;
+    }
+    button:hover { background: #1b5fb8; }
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="history.html">Attempt History</a>
+    <a href="subject_leaderboard.html">Leader Board</a>
+    <a href="about.html">About</a>
+</nav>
+
+<div class="container">
+    <h2>Detailed Diagnostic Report</h2>
+    <div id="report"></div>
+
+    <a href="quiz.html"><button>Retake Quiz</button></a>
+</div>
+
+<script>
+let attempt = JSON.parse(localStorage.getItem("latestReport")) || {
+    score: 0,
+    subjects: { Math: 0, Science: 0, English: 0 },
+    date: "N/A"
+};
+
+document.getElementById("report").innerHTML = `
+    <h3>Score: ${attempt.score}</h3>
+    <p><strong>Math:</strong> ${attempt.subjects.Math}</p>
+    <p><strong>Science:</strong> ${attempt.subjects.Science}</p>
+    <p><strong>English:</strong> ${attempt.subjects.English}</p>
+    <p><strong>Date:</strong> ${attempt.date}</p>
+`;
+</script>
+
+</body>
+</html>
